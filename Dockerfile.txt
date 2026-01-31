@@ -1,0 +1,31 @@
+# Stage 1: Builder
+FROM python:3.12-slim AS builder
+
+WORKDIR /build
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Stage 2: Runtime
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=builder /usr/local/bin /usr/local/bin
+
+COPY . .
+
+RUN useradd -m beastuser
+USER beastuser
+
+VOLUME /reports /logs
+
+EXPOSE 8000
+
+ENTRYPOINT ["python", "domain_breach_beast.py"]
+CMD ["--help"]

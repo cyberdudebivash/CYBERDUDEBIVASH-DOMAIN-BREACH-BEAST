@@ -1,0 +1,6 @@
+hibp_api_key: your-hibp-api-key-here
+darkweb_api_key: optional-dark-web-api-key
+ai_provider: grok
+ai_model: grok-beta
+ai_api_key: your-grok-or-openai-api-key-here
+cache_ttl_seconds: 300

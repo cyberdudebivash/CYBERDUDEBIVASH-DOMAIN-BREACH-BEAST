@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  beast-api:
+    build: .
+    command: uvicorn domain_breach_beast_api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./reports:/reports
+      - ./logs:/logs
+    environment:
+      - HIBP_API_KEY=${HIBP_API_KEY}
+      - DARKWEB_API_KEY=${DARKWEB_API_KEY}
+      - AI_API_KEY=${AI_API_KEY}
+      - CYBERDUDEBIVASH_LICENSE_KEY=${CYBERDUDEBIVASH_LICENSE_KEY}
+      - CYBERDUDEBIVASH_EXPIRY_DATE=${CYBERDUDEBIVASH_EXPIRY_DATE}
+      - CYBERDUDEBIVASH_HARDWARE_HASH=${CYBERDUDEBIVASH_HARDWARE_HASH}
+    depends_on:
+      - redis
+    restart: always
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: always
+
+volumes:
+  redis-data:

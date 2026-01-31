@@ -1,0 +1,18 @@
+# CYBERDUDEBIVASH® DOMAIN-BREACH-BEAST Custom Rules
+# Add your own IOCs / patterns here
+
+rules:
+  known_c2_domain:
+    pattern: r"(malicious-c2\.com|evil-domain\.net)"
+    score: 80
+    description: "Known command & control domain detected in leaks"
+
+  password_reuse_indicator:
+    pattern: r"(password|pass123|123456|qwerty)"
+    score: 50
+    description: "Common weak/reused password pattern"
+
+  phishing_kit_mention:
+    pattern: r"(phish|phishing-kit|fake-login)"
+    score: 60
+    description: "Phishing kit or credential stuffing mention"
